@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1" />
+  <title>Reels Caixa — composição</title>
+  <link rel="stylesheet" href="./comp.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="x" viewBox="0 0 100 100">
+        <polygon points="0,0 13,0 50,30 25.5,49.5 0,29.5" fill="var(--a,#fff)" />
+        <polygon points="50,30 100,70.5 100,100 87,100 50,70" fill="var(--a,#fff)" />
+        <polygon points="50,30 87,0 100,0 100,29.5 74.5,49.5" fill="var(--b,#FF8916)" />
+        <polygon points="0,70.5 50,30 50,70 13,100 0,100" fill="var(--b,#FF8916)" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="stage">
+    <!-- 1. abertura: câmera -->
+    <div id="cam" class="layer"><img id="camimg" alt="" /><div class="vignette"></div></div>
+
+    <!-- comentário -->
+    <div id="comment">
+      <div class="avatar"><div class="ring"><div class="inner"><svg><use href="#x" /></svg></div></div></div>
+      <div class="ctext">
+        <p><b>caixa</b><svg class="verified" viewBox="0 0 24 24"><path fill="#0095F6" d="M12 1.5l2.4 1.8 3-.2 1 2.8 2.5 1.7-.8 2.9.8 2.9-2.5 1.7-1 2.8-3-.2L12 22.5l-2.4-1.8-3 .2-1-2.8-2.5-1.7.8-2.9-.8-2.9 2.5-1.7 1-2.8 3 .2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 12.3l2.6 2.6L16.2 9"/></svg> Marco, estamos precisando de um novo site, consegue fazer?</p>
+        <small>1 sem</small>
+      </div>
+    </div>
+
+    <!-- 2. site -->
+    <div id="scene" class="layer">
+      <svg id="tri" viewBox="0 0 1080 1920" preserveAspectRatio="none">
+        <path id="t1" d="M0 0H1080L0 1080Z" fill="#fff" fill-opacity=".05" />
+        <path id="t2" d="M1080 640V1920H0Z" fill="#000" fill-opacity=".10" />
+        <path id="t3" d="M1080 1480V1920H640Z" fill="#FF8916" />
+        <path id="t4" d="M0 0H300L0 300Z" fill="#FF8916" />
+        <path id="t5" d="M880 1920L1080 1720V1920Z" fill="#001a99" />
+      </svg>
+      <div id="glow"></div>
+      <header id="title"><div class="l1">MARCO VINICIUS</div><div class="l2">DESENVOLVEDOR WEB</div></header>
+      <div id="persp">
+        <div id="browser">
+          <div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>caixa · do jeito que o Brasil vive</div></div>
+          <div class="viewport"><img id="siteimg" alt="" /></div>
+        </div>
+      </div>
+      <div id="badges"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span><span>THREE.JS</span></div>
+    </div>
+
+    <!-- 3. tela final -->
+    <div id="outro" class="layer">
+      <div class="name">MARCO VINICIUS</div>
+      <div class="role">DESENVOLVEDOR WEB</div>
+      <div class="handle">@marcoviniciusmx</div>
+    </div>
+
+    <canvas id="fx" class="layer" width="1080" height="1920"></canvas>
+    <div id="black" class="layer"></div>
+  </div>
+  <script type="module" src="./comp.js"></script>
+</body>
+</html>
