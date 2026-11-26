@@ -142,3 +142,14 @@ body.is-dark .burger { background: rgba(255, 255, 255, 0.14); color: #fff; }
 .no-webgl .slot[data-slot='grafite'] { background: linear-gradient(135deg, #dfe3e8, #8b939e); }
 .no-webgl .slot[data-slot='navy'] { background: linear-gradient(135deg, #14227a, #040b3a); }
 .no-webgl .hero-slot { transform: rotate(-6deg); }
+
+/* ---------- escolha ---------- */
+.choose { position: relative; padding: 120px 0 190px; background: linear-gradient(var(--bg), #fff 40%, #eaf1fa); }
+.sec-head { margin-bottom: 56px; }
+.sec-head.center { text-align: center; }
+.sec-head.center .eyebrow { margin-bottom: 20px; }
+.choose-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 64px); }
+.col { text-align: center; }
+.col .slot { width: 100%; max-width: 360px; margin: 0 auto 30px; }
+.col h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+.col p { color: var(--muted); line-height: 1.55; max-width: 26ch; margin: 0 auto; }
