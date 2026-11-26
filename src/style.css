@@ -260,3 +260,37 @@ body.is-dark .burger { background: rgba(255, 255, 255, 0.14); color: #fff; }
 .footer nav { display: flex; gap: 26px; flex-wrap: wrap; } .footer nav a { color: rgba(220, 232, 248, 0.8); } .footer nav a:hover { color: #fff; }
 .foot-bottom { padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; color: rgba(220, 232, 248, 0.55); }
 .foot-bottom a { color: var(--orange); font-weight: 600; }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 960px) {
+  .nav-links { display: none; } .nav .btn { display: none; } .burger { display: block; } .nav { padding-left: 22px; }
+  .hero { align-items: flex-start; padding-top: 96px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 0; }
+  .hero-slot { order: -1; width: 68%; max-width: 340px; margin: 34px auto 46px; justify-self: center; }
+  .hero-copy .eyebrow { margin-bottom: 16px; }
+  .hero .lead { margin-top: 20px; }
+  .scroll-hint { display: none; }
+  .choose-grid { grid-template-columns: 1fr; gap: 12px; }
+  .col { display: grid; grid-template-columns: 42% 1fr; gap: 6px 22px; text-align: left; align-items: center; }
+  .col .slot { grid-row: 1 / span 3; margin: 0; max-width: none; }
+  .col p { margin: 0; max-width: none; } .col h3 { align-self: end; margin: 0; }
+  .col .link { margin: 0; align-self: start; }
+  .fan { height: 240vh; }
+  .fan-grid, .app-grid, .final-grid { grid-template-columns: 1fr; }
+  .fan-grid { align-content: center; gap: 18px; } .fan-copy { text-align: left; }
+  .fan-slot { max-width: 380px; order: -1; margin-top: 30px; }
+  .fan-copy .lead { display: none; } .chips { margin-top: 20px; }
+  .stats, .sec-grid { grid-template-columns: 1fr; }
+  .app { padding: 100px 0; } .phone-wrap { min-height: 600px; } .f1 { left: -2%; } .f2 { right: -2%; }
+  .final-slot { order: -1; max-width: 300px; }
+  .dark-zone { border-radius: 36px 36px 0 0; margin-top: -36px; }
+  .choose { padding-bottom: 120px; }
+}
+@media (max-width: 480px) {
+  .phone { transform: scale(0.92); } .float { transform: scale(0.9); }
+  .hero { padding-bottom: 70px; } .trust { margin-top: 30px; }
+  .btn { padding: 0 24px; height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track, .scroll-hint i { animation: none; }
+}
