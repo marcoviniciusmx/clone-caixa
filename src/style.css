@@ -109,3 +109,36 @@ body.is-dark .burger { background: rgba(255, 255, 255, 0.14); color: #fff; }
 .mobile-menu[hidden] { display: none; }
 .mobile-menu a:not(.btn) { font-size: 32px; font-weight: 600; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .mobile-menu .btn { margin-top: 22px; }
+
+/* ---------- slots (posições dos cartões 3D) ---------- */
+.slot { pointer-events: none; aspect-ratio: 1.586; position: relative; }
+.choose .slot::after {
+  content: ''; position: absolute; left: 10%; right: 10%; bottom: -16%; height: 18%;
+  background: radial-gradient(closest-side, rgba(4, 11, 58, 0.26), transparent); filter: blur(4px);
+}
+
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 90px; background:
+  radial-gradient(60% 70% at 78% 45%, rgba(0, 51, 255, 0.2), transparent 70%),
+  radial-gradient(40% 50% at 10% 0%, rgba(255, 137, 22, 0.1), transparent 70%), var(--bg); }
+.hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* geometria da marca 2026: triângulos diagonais */
+.hero-tri { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 24px; width: min(1280px, 100% - var(--pad) * 2); }
+.hero-copy .eyebrow { margin-bottom: 26px; }
+.h-xl .line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.h-xl .w { display: inline-block; will-change: transform; }
+.hero .lead { margin-top: 28px; }
+.hero-slot { width: 88%; max-width: 560px; justify-self: end; margin-right: 2%; }
+.trust { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--line); }
+.trust li { font-size: 14px; color: var(--muted); display: flex; flex-direction: column; }
+.trust b { font-size: 22px; color: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+.scroll-hint { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); z-index: 2; }
+.scroll-hint i { width: 1.5px; height: 40px; background: linear-gradient(var(--blue), transparent); animation: hint 2s var(--ease) infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* sem WebGL: cartões estáticos em CSS no lugar da cena 3D */
+.no-webgl .slot { border-radius: 6% / 9.5%; background: linear-gradient(135deg, #2a57ff, #001a99); box-shadow: 0 40px 80px -30px rgba(4, 11, 58, 0.6); }
+.no-webgl .slot[data-slot='grafite'] { background: linear-gradient(135deg, #dfe3e8, #8b939e); }
+.no-webgl .slot[data-slot='navy'] { background: linear-gradient(135deg, #14227a, #040b3a); }
+.no-webgl .hero-slot { transform: rotate(-6deg); }
