@@ -86,9 +86,26 @@ export function buildAnchors() {
     return out;
   };
 
-  /* ---------- 3. saída e retorno no CTA ---------- */
+  /* ---------- 3. saída, queda brilhante na jornada e retorno no CTA ---------- */
   const exitCards = fan(1).map((c) => ({ ...c, y: c.y + 3.2, rz: c.rz + 0.35 }));
 
+  // Jornada: o cartão azul cai ao lado da linha do tempo, com um rastro de 3 cartões,
+  // passando pela luz laranja (brilho). Entra pelo topo e sai por baixo.
+  const jb = docBox($('#jornada'));
+  const jStart = jb.y - vh * 0.55, jEnd = jb.y + jb.h - vh * 0.35, jMid = (jStart + jEnd) / 2;
+  const TRAIL = [3, 4, 5];
+  const fall = (y, ph) => {
+    // cartões fora do rastro ficam invisíveis ACIMA da tela (de onde saíram), sem atravessar o conteúdo
+    const out = Array.from({ length: N }, () => base({ y: 3.4, s: 0 }));
+    const jx = mobile ? 0.62 : 0.64, js = mobile ? 0.36 : 0.2;
+    out[0] = base({ x: jx, y, z: 0.4, s: js, rx: 0.25 - ph * 0.4, ry: TAU - 0.9 + ph * 1.8, rz: 0.35 - ph * 0.65 });
+    TRAIL.forEach((idx, k) => {
+      const lag = (k + 1) * 0.12;
+      out[idx] = base({ x: jx - (k + 1) * 0.025, y: y + (k + 1) * 0.32, z: 0.4 - (k + 1) * 0.3, s: js * (1 - (k + 1) * 0.08),
+        rx: 0.25 - (ph - lag) * 0.4, ry: TAU - 0.9 + (ph - lag) * 1.8, rz: 0.35 - (ph - lag) * 0.65 });
+    });
+    return out;
+  };
   const finalC = centerScroll(finalBox);
   const cta = (S, enter = 1) => {
     const p = at(finalBox, S);
@@ -113,8 +130,11 @@ export function buildAnchors() {
     { at: fanTop, dark: 1, cards: fan(0) },
     { at: fanEnd, dark: 1, cards: fan(1) },
     { at: exitAt, dark: 1, cards: exitCards },
-    // fora da tela: troca instantânea (cut) do topo para baixo, sem atravessar o conteúdo
-    { at: Math.max(exitAt + 1, waitAt - 2), dark: 1, cards: exitCards, cut: true },
+    // jornada: queda com rastro (entra por cima, sai por baixo)
+    { at: Math.max(exitAt + 1, jStart), dark: 1, cards: fall(1.5, 0), lin: true },
+    { at: jMid, dark: 1, cards: fall(0, 0.5), lin: true },
+    { at: jEnd, dark: 1, cards: fall(-2.3, 1) },
+    // já abaixo da tela, espera o CTA e sobe para dentro da caixa
     { at: waitAt, dark: 1, cards: waitCta },
     { at: finalC - vh * 0.25, dark: 1, cards: cta(finalC - vh * 0.25), lin: true },
     { at: maxScroll + 1, dark: 1, cards: cta(maxScroll + 1) },
