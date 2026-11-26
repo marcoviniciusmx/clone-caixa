@@ -176,3 +176,10 @@ body.is-dark .burger { background: rgba(255, 255, 255, 0.14); color: #fff; }
   background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); transition: all 0.5s var(--ease); }
 .chips li.on { color: #1a0d00; background: var(--orange); box-shadow: 0 10px 30px -10px rgba(255, 137, 22, 0.7); }
 .fan-slot { width: 100%; max-width: 560px; justify-self: center; }
+
+/* ticker */
+.ticker { overflow: hidden; padding: 26px 0; border-block: 1px solid rgba(255, 255, 255, 0.08); position: relative; z-index: 2; }
+.ticker-track { display: flex; width: max-content; gap: 34px; animation: tick 38s linear infinite; font-size: clamp(28px, 4vw, 52px); font-weight: 700; letter-spacing: -0.03em; }
+.ticker-track span { color: transparent; -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.5); }
+.ticker-track i { color: var(--orange); font-style: normal; font-size: 0.6em; align-self: center; }
+@keyframes tick { to { transform: translateX(-50%); } }
