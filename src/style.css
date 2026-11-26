@@ -153,3 +153,26 @@ body.is-dark .burger { background: rgba(255, 255, 255, 0.14); color: #fff; }
 .col .slot { width: 100%; max-width: 360px; margin: 0 auto 30px; }
 .col h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
 .col p { color: var(--muted); line-height: 1.55; max-width: 26ch; margin: 0 auto; }
+
+/* ---------- zona escura ---------- */
+.dark-zone { position: relative; margin-top: -56px; border-radius: 56px 56px 0 0; background:
+  radial-gradient(70% 40% at 80% 6%, rgba(0, 51, 255, 0.38), transparent 70%), var(--navy); }
+/* facetas triangulares sutis (linguagem da marca 2026) */
+.dark-zone::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cpath d='M0 0L120 120L0 240Z' fill='%230033ff' fill-opacity='.07'/%3E%3Cpath d='M240 0L120 120L240 240Z' fill='%230033ff' fill-opacity='.04'/%3E%3Cpath d='M0 0L240 0L120 120Z' fill='%23ffffff' fill-opacity='.015'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 70%, transparent);
+  mask-image: linear-gradient(transparent, #000 12%, #000 70%, transparent);
+}
+
+/* leque */
+.fan { height: 260vh; position: relative; }
+.fan-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
+.fan-grid { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 30px; }
+.fan-copy .eyebrow { margin-bottom: 22px; }
+.fan-copy .lead { margin-top: 26px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.chips li { padding: 11px 20px; border-radius: 999px; font-weight: 500; font-size: 15px; color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); transition: all 0.5s var(--ease); }
+.chips li.on { color: #1a0d00; background: var(--orange); box-shadow: 0 10px 30px -10px rgba(255, 137, 22, 0.7); }
+.fan-slot { width: 100%; max-width: 560px; justify-self: center; }
