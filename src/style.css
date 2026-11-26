@@ -227,3 +227,10 @@ body.is-dark .burger { background: rgba(255, 255, 255, 0.14); color: #fff; }
 .tl-n { position: relative; z-index: 1; width: 70px; height: 70px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); font-weight: 700; font-size: 20px; color: var(--orange); box-shadow: 0 0 0 2px rgba(255, 137, 22, 0.5), 0 0 0 8px var(--navy); }
 .tl-item h3 { font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -0.02em; margin-top: 10px; }
 .tl-item p { margin-top: 8px; color: rgba(220, 232, 248, 0.7); line-height: 1.55; font-size: 17px; }
+
+/* números */
+.numbers { padding: 110px 0; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.stat { padding: 44px 30px; border-radius: 28px; text-align: center; background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.stat b { display: block; font-size: clamp(54px, 7vw, 100px); line-height: 1; letter-spacing: -0.04em; font-weight: 700; background: linear-gradient(180deg, #fff, #aab9ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat p { margin-top: 14px; color: rgba(220, 232, 248, 0.72); }
